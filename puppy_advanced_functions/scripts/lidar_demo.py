@@ -30,7 +30,7 @@ class LidarController:
         self.velocity_pub.publish(geo_msg.Twist())
         self.lidar_sub = rospy.Subscriber('/scan', sensor_msg.LaserScan, self.lidar_callback) 
         self.buzzer_pub = rospy.Publisher('/ros_robot_controller/set_buzzer', BuzzerState, queue_size=1)
-        self.buzzer_pub.publish(0.1)
+        self.buzzer_pub.publish(BuzzerState(1000, 0.1, 0.1, 1))
         
     def lidar_callback(self, lidar_data:sensor_msg.LaserScan):
         twist = geo_msg.Twist()
@@ -83,7 +83,7 @@ class LidarController:
                 min_index_left, min_index_right = np.nanargmin(np.array(left_ranges)),  np.nanargmin(np.array(right_ranges))
                 min_dist_left, min_dist_right = left_ranges[min_index_left], right_ranges[min_index_right]
                 if min_dist_left <= self.threshold or min_dist_right <= self.threshold: # 检测到障碍(the obstacle is detected)
-                    self.buzzer_pub.publish(0.1)
+                    self.buzzer_pub.publish(BuzzerState(1000, 0.1, 0.1, 1))
 
     def cleanup(self):
        
