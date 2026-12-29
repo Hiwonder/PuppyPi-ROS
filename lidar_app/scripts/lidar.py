@@ -50,7 +50,9 @@ def exit_func(msg):
     global heartbeat_timer
     rospy.loginfo('lidar exit')
     reset_value()
-    heartbeat_timer.cancel()
+    if heartbeat_timer is not None: 
+        heartbeat_timer.cancel()
+        heartbeat_timer = None 
     return TriggerResponse(success=True)
 
 def heartbeat_srv_cb(msg):
